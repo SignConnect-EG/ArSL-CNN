@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors
+.vscode/
+.idea/
+
+# Large datasets (see each version's README)
+v2-landmarks-lstm/ArASL_Database/
+v2-landmarks-lstm/ArSL_Data/
+v3-cnn-keras/ArASL_Database/
+v4-resnet18-pytorch/data/sign_data/
+*.zip
+
+# Trained models (published as GitHub Release assets)
+*.pth
+*.h5
+*.pkl
+class_labels.txt
