@@ -18,7 +18,8 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#results">Results</a> ·
   <a href="#datasets">Datasets</a> ·
-  <a href="#contact--support">Contact</a>
+  <a href="#contact--support">Contact</a> ·
+  <a href="https://wiki.signconnect.digital/?page=arsl-cnn-arabic-sign-language-recognition">Full article on our wiki</a>
 </p>
 
 <p align="center">
@@ -31,6 +32,8 @@ This repository is the computer-vision research track of **[SignConnect](https:/
 It recognises the **32 letters of the Arabic Sign Language (ArSL) alphabet** from a normal webcam. We built it in four versions, each one fixing what the version before it could not do. Every version is kept here with its code, its README and its trained model, so students and researchers can see the full path and the mistakes along the way, not only the final model.
 
 The final model (v4), a fine-tuned **ResNet-18**, reaches **90.02% accuracy** on **15 signers it never saw during training**.
+
+> 📖 **Read the full story with charts:** [ArSL-CNN: Recognising the Arabic Sign Language Alphabet from a Webcam](https://wiki.signconnect.digital/?page=arsl-cnn-arabic-sign-language-recognition) on the SignConnect Wiki.
 
 ---
 
