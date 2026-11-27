@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this code or the trained models, please cite it as below."
+title: "ArSL-CNN: Arabic Sign Language Alphabet Recognition"
+type: software
+authors:
+  - family-names: Bedir
+    given-names: Amr
+    affiliation: "SignConnect"
+repository-code: "https://github.com/SignConnect-EG/ArSL-CNN"
+url: "https://signconnect.digital"
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-27"
+keywords:
+  - arabic sign language
+  - sign language recognition
+  - ArSL
+  - deep learning
+  - transfer learning
+  - resnet
+  - mediapipe
+  - computer vision
+references:
+  - type: data
+    title: "ArSL21L: Arabic Sign Language Letter Dataset"
+    authors:
+      - family-names: Gochoo
+        given-names: Munkhjargal
+    doi: "10.17632/8hrn3bvdvk.1"
+    year: 2022
+  - type: article
+    title: "ArASL: Arabic Alphabets Sign Language Dataset"
+    authors:
+      - family-names: Latif
+        given-names: Ghazanfar
+      - family-names: Mohammad
+        given-names: Nazeeruddin
+      - family-names: Alghazo
+        given-names: Jaafar
+      - family-names: AlKhalaf
+        given-names: Roaa
+      - family-names: AlKhalaf
+        given-names: Rawan
+    journal: "Data in Brief"
+    volume: 23
+    start: 103777
+    year: 2019
+    doi: "10.1016/j.dib.2019.103777"

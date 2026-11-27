@@ -23,6 +23,14 @@ python realtime_recognition.py   # press Q to quit
 
 A trained `ar_sign_language_model.pkl` is attached to the repository's GitHub Release.
 
+## Result
+
+Re-running `train_model.py` on the included data gives **100%** on the 20% test split. That split is only 18 sequences from 3 self-recorded signs, so the number shows the pipeline works, not that the model generalises.
+
 ## What we learned
 
 Landmarks are light and fast, but recording enough data by hand for all 32 letters is slow. That led to v2, which builds landmark data from a public image dataset.
+
+## Help
+
+Questions or need help? Email [info@signconnect.digital](mailto:info@signconnect.digital) or [amrbedir@std.mans.edu.eg](mailto:amrbedir@std.mans.edu.eg), or open an issue. See the [main README](../README.md) for the full project.

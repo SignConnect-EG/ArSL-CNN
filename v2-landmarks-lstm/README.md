@@ -25,6 +25,19 @@ python realtime_recognition.py   # press Q to quit
 
 The trained `lstm_model.h5` and `signs_labels.pkl` are attached to the repository's GitHub Release.
 
-## What we learned
+## Result
 
-ArASL2018 images are single still photos, so the "sequences" are 30 different photos stacked together rather than real motion. An LSTM adds little for static letters, and MediaPipe can struggle to find hands in small 64×64 grayscale images. That led to v3: classify the image directly with a CNN.
+The released `lstm_model.h5` scores **4.6%** on its 20% test split (282 sequences, 32 classes). Random guessing would give 3.1%.
+
+## What went wrong (and why this version is still useful)
+
+We kept this version because its failure is a useful lesson:
+
+- **MediaPipe found no hand in 97.96% of the converted ArASL2018 images (41,377 of 42,240).** The images are 64 × 64 grayscale close-ups, which MediaPipe Hands was not designed for. Every missed frame was saved as 63 zeros, so the LSTM trained almost entirely on empty input. The original script gave no warning; `convert_dataset.py` now prints the share of images where no hand was found.
+- **There is no motion.** ArASL2018 has single still photos, so a "sequence" here is 30 different photos of 30 different moments stacked together. An LSTM cannot learn anything temporal from that.
+
+**Lesson:** always check what your feature extractor actually produces before training. That led to v3: classify the image directly with a CNN.
+
+## Help
+
+Questions or need help? Email [info@signconnect.digital](mailto:info@signconnect.digital) or [amrbedir@std.mans.edu.eg](mailto:amrbedir@std.mans.edu.eg), or open an issue. See the [main README](../README.md) for the full project.
