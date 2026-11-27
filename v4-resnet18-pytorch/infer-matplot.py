@@ -128,8 +128,8 @@ def run_realtime_recognition():
 
 
     # Frame processing loop
-    # FIX: Use figure number check instead of fig.num property to prevent AttributeError
-    while fig.canvas.manager.window is not None: 
+    # Keep running while the Matplotlib window is open (works on every backend)
+    while plt.fignum_exists(fig.number):
         try:
             ret, frame = cap.read()
             if not ret:

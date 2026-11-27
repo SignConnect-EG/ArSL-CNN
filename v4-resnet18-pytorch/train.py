@@ -64,7 +64,7 @@ def train_model(num_epochs=40, batch_size=32, learning_rate=0.0001, yaml_file='d
     optimizer = optim.Adam(filter(lambda p: p.requires_grad, model.parameters()), lr=learning_rate)
     
     # Learning Rate Scheduler: Reduces LR by 50% if accuracy does not improve for 3 epochs
-    scheduler = ReduceLROnPlateau(optimizer, mode='max', factor=0.5, patience=3, verbose=True)
+    scheduler = ReduceLROnPlateau(optimizer, mode='max', factor=0.5, patience=3)
     
     # Early Stopping variables
     best_accuracy = 0.0
@@ -112,6 +112,7 @@ def train_model(num_epochs=40, batch_size=32, learning_rate=0.0001, yaml_file='d
         
         # Update learning rate scheduler based on validation accuracy
         scheduler.step(epoch_accuracy)
+        print(f"Learning rate: {optimizer.param_groups[0]['lr']:.2e}")
 
         # 6. Early Stopping and Save Best Model
         if epoch_accuracy > best_accuracy:

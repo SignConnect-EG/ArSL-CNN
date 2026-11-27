@@ -63,7 +63,7 @@ while True:
             normalized = resized / 255.0
             reshaped = np.reshape(normalized, (1, 64, 64, 1))
 
-            prediction = model.predict(reshaped)
+            prediction = model.predict(reshaped, verbose=0)
             index = np.argmax(prediction)
             confidence = prediction[0][index]
             label = class_labels[index]

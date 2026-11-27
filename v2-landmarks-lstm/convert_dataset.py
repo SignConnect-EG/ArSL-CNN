@@ -32,6 +32,8 @@ if not signs:
     exit()
 
 os.makedirs(OUTPUT_DATA_PATH, exist_ok=True)
+total_frames = 0
+frames_without_hand = 0
 print(f"Found {len(signs)} signs to process...")
 
 # Process each sign
@@ -59,6 +61,7 @@ for sign in signs:
             
             image = cv2.imread(image_path)
             keypoints = np.zeros(21 * 3) # Default to zeros if detection fails
+            hand_found = False
             
             if image is not None:
                 rgb_image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
@@ -67,10 +70,19 @@ for sign in signs:
                 if results.multi_hand_landmarks:
                     landmarks = results.multi_hand_landmarks[0].landmark
                     keypoints = np.array([[lm.x, lm.y, lm.z] for lm in landmarks]).flatten()
+                    hand_found = True
+
+            total_frames += 1
+            if not hand_found:
+                frames_without_hand += 1
             
             npy_path = os.path.join(sequence_folder, str(frame_num))
             np.save(npy_path, keypoints)
 
     print(f" - Saved {sequences_count} complete sequences for '{sign}'.")
+
+if total_frames:
+    print(f"\nMediaPipe found no hand in {frames_without_hand}/{total_frames} images "
+          f"({100 * frames_without_hand / total_frames:.1f}%). Those frames are saved as zeros.")
 
 print("\nConversion finished. Data is ready in 'ArSL_Data' folder. ✅")
