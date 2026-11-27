@@ -56,6 +56,14 @@
 
 ## البدء السريع
 
+### من المتصفح بدون تثبيت
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SignConnect-EG/ArSL-CNN/blob/main/notebooks/ArSL_CNN_Demo.ipynb)
+
+دفتر [Google Colab](notebooks/ArSL_CNN_Demo.ipynb) يحمّل النموذج ويجربه على صور جاهزة، وتقدر تجربه على **صورتك أنت أو صورة من الكاميرا**، ويوضح **أين ينظر النموذج** باستخدام Grad-CAM. اضغط على الزر ثم `Runtime → Run all`.
+
+### على جهازك
+
 جرّب أفضل نموذج (v4) بالكاميرا في دقائق.
 
 **1. حمّل الكود**
@@ -121,6 +129,10 @@ python infer-matplot.py
 - **أصعب الحروف:** gaaf (64%) و dal و fa و bb (أقل من 80%). أكثر الأخطاء: gaaf تُقرأ fa، و dha تُقرأ taa، و ta تُقرأ thaa.
 
 ![مصفوفة الالتباس لـ v4](docs/v4-confusion-matrix.png)
+
+**أين ينظر النموذج؟** باستخدام Grad-CAM نرى أن النموذج يركز على اليد والأصابع، وليس على الخلفية أو الملابس.
+
+![Grad-CAM: النموذج يركز على اليد](docs/v4-gradcam.jpg)
 
 لإعادة حساب النتائج: ادخل فولدر `v4-resnet18-pytorch` وشغّل `python evaluate.py`.
 

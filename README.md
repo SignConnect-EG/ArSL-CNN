@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="https://colab.research.google.com/github/SignConnect-EG/ArSL-CNN/blob/main/notebooks/ArSL_CNN_Demo.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/python-3.10-blue.svg" alt="Python 3.10">
   <img src="https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg" alt="PyTorch">
@@ -114,10 +115,14 @@ ArSL-CNN/
 ├── README.ar.md                  ← Arabic version
 ├── LICENSE                       ← MIT
 ├── CITATION.cff                  ← how to cite this work
+├── notebooks/
+│   └── ArSL_CNN_Demo.ipynb       ← Colab demo: samples, your photo, webcam, Grad-CAM
+├── samples/                      ← 4 ArSL21L photos used by the notebook
 ├── docs/                         ← images used in the READMEs
 │   ├── demo-alif.jpg, demo-ba.jpg
 │   ├── arsl-32-classes.png
-│   └── v4-confusion-matrix.png
+│   ├── v4-confusion-matrix.png
+│   └── v4-gradcam.jpg
 ├── v1-landmarks-random-forest/
 │   ├── collect_data.py           ← record landmark sequences from the webcam
 │   ├── train_model.py            ← train the Random Forest
@@ -142,6 +147,14 @@ ArSL-CNN/
 ```
 
 ## Quick start
+
+### In your browser (no install)
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SignConnect-EG/ArSL-CNN/blob/main/notebooks/ArSL_CNN_Demo.ipynb)
+
+The [Colab notebook](notebooks/ArSL_CNN_Demo.ipynb) downloads the model, runs it on sample photos, lets you try **your own photo or a webcam snapshot**, and shows **where the model looks** with Grad-CAM. Click the badge, then `Runtime → Run all`.
+
+### On your computer
 
 Try the best model (v4) with your webcam in a few minutes.
 
@@ -255,6 +268,10 @@ The 32 classes, with the names used in code:
 **Most common mistakes** (true → predicted): gaaf → fa (26), dha → taa (12), ta → thaa (12), dhad → saad (11), fa → saad (10). These pairs have very similar hand shapes, which makes them a good target for future work.
 
 ![v4 confusion matrix](docs/v4-confusion-matrix.png)
+
+**Where the model looks.** [Grad-CAM](https://arxiv.org/abs/1610.02391) highlights the image regions that drove each prediction. On photos of people the model never saw, it focuses on the hand and fingers rather than the background, clothes or furniture. You can run this on your own photos in the [Colab notebook](notebooks/ArSL_CNN_Demo.ipynb).
+
+![Grad-CAM: v4 focuses on the hand](docs/v4-gradcam.jpg)
 
 **Live inference.** The centre 416 × 416 region of the webcam frame is cropped, normalised and classified. `infer-matplot.py` shows the camera with a red box and the prediction; `infer.py` prints predictions above 90% confidence to the console.
 
